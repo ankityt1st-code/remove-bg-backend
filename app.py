@@ -13,7 +13,7 @@ app = FastAPI(title="Background Removal API")
 # This is CRITICAL. It allows your Vercel frontend domain to securely talk to your Hugging Face backend.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # IMPORTANT: Once Vercel is live, replace "*" with your actual Vercel URL (e.g., ["https://my-bg-remover.vercel.app"])
+    allow_origins=["https://remove-bg-fronted.vercel.app"],  # IMPORTANT: Once Vercel is live, replace "*" with your actual Vercel URL (e.g., ["https://my-bg-remover.vercel.app"])
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -43,3 +43,4 @@ async def remove_background_image(file: UploadFile = File(...)):
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error processing image: {str(e)}")
+
